@@ -1,0 +1,21 @@
+# Disk Health Counter Audit
+
+> Identify increases, resets and missing values in normalized cumulative disk-health counter snapshots.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Before and after snapshots with timestamps, unique disk IDs and maps of named nonnegative integer cumulative health counters.
+- Output: Per-disk counter deltas, increased/reset/missing/new status and inventory changes.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Does not parse vendor SMART or NVMe logs, predict failure or issue disk commands. Only caller-designated monotonic counters should be supplied; temperature and normalized health scores are not cumulative counters.

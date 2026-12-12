@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "disk-health-counter-audit",
+  "title": "Disk Health Counter Audit",
+  "summary": "Identify increases, resets and missing values in normalized cumulative disk-health counter snapshots.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py input.json",
+    "inputs": "Before and after snapshots with timestamps, unique disk IDs and maps of named nonnegative integer cumulative health counters.",
+    "outputs": "Per-disk counter deltas, increased/reset/missing/new status and inventory changes.",
+    "documentation": "README.md",
+    "limitations": "Does not parse vendor SMART or NVMe logs, predict failure or issue disk commands. Only caller-designated monotonic counters should be supplied; temperature and normalized health scores are not cumulative counters."
+  },
+  "source_files": [
+    "tool.py"
+  ],
+  "test_files": [
+    "test_tool.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "smart",
+    "disk-health",
+    "storage",
+    "monitoring",
+    "nas",
+    "python",
+    "unlimitedbd-labs",
+    "automation",
+    "open-source",
+    "offline-tools"
+  ],
+  "hashtags": [
+    "#Smart",
+    "#DiskHealth",
+    "#Storage",
+    "#Monitoring",
+    "#Nas",
+    "#Python",
+    "#UnlimitedbdLabs",
+    "#Automation",
+    "#OpenSource",
+    "#OfflineTools"
+  ],
+  "discovery_text": "Identify increases, resets and missing values in normalized cumulative disk-health counter snapshots. Inputs: Before and after snapshots with timestamps, unique disk IDs and maps of named nonnegative integer cumulative health counters. Outputs: Per-disk counter deltas, increased/reset/missing/new status and inventory changes. Limits: Does not parse vendor SMART or NVMe logs, predict failure or issue disk commands. Only caller-designated monotonic counters should be supplied; temperature and normalized health scores are not cumulative counters.",
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not an execution authorization or standardized tool schema"
+}
